@@ -25,8 +25,23 @@ const IMAGE_BUCKET='catalog-images';
 // Backend API (bookings + dashboard live here, not in Supabase).
 const BACKEND_API='https://eal5zocqpln7howaxskjjvdmcm0asgdb.lambda-url.ap-south-1.on.aws/api/v1';
 const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
-async function apiGet(path){
-  const r=await fetch(BACKEND_API+path,{headers:{'Accept':'application/json'}});
+// The backend accepts this page's own login: swap it once for a backend session.
+let backendToken=null;
+async function backendLogin(){
+  const {data}=await sb.auth.getSession();
+  const r=await fetch(BACKEND_API+'/auth/admin/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_token:data.session?.access_token||''})});
+  // 404: the backend without admin login is still live, no session needed.
+  if(r.status===404)return;
+  const body=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(body.message||'HTTP '+r.status);
+  backendToken=body.access_token;
+}
+async function apiGet(path,retry=true){
+  if(!backendToken)await backendLogin();
+  const headers={'Accept':'application/json'};
+  if(backendToken)headers.Authorization='Bearer '+backendToken;
+  const r=await fetch(BACKEND_API+path,{headers});
+  if(r.status===401&&retry){backendToken=null;return apiGet(path,false)}
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
 }
