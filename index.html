@@ -16,11 +16,11 @@
   <div class="topline"><span>Smart help for everyday living</span><span class="topline-right"><a href="tel:+918910754862">+91 89107 54862</a> &nbsp;|&nbsp; Have a requirement? <a href="#enquiry">Tell us about it →</a></span></div>
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Smart Bondhu home"><img class="official-logo" src="assets/smart-bondhu-logo.jpeg" alt="Smart Bondhu logo" /><span><b>SMART</b> BONDHU<small>Together for a better tomorrow</small></span></a>
-    <nav class="desktop-nav"><a href="#services">Services</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+    <nav class="desktop-nav"><a href="#services">Services</a><a href="#rates">Rates</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
     <div class="nav-actions"><button class="button small quote-trigger">Get a service quote <span>→</span></button></div>
     <button class="menu" aria-label="Open menu" onclick="toggleMenu()">☰</button>
   </header>
-  <div class="mobile-menu" id="mobileMenu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#why">Why Smart Bondhu</a><a href="#projects">Projects</a><a href="tel:+918910754862" style="display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--green);color:#fff;border-radius:8px;justify-content:center">Call +91 89107 54862</a><button class="button quote-trigger">Get a quote →</button></div>
+  <div class="mobile-menu" id="mobileMenu"><a href="#services">Services</a><a href="#rates">Rates</a><a href="#how">How it works</a><a href="#why">Why Smart Bondhu</a><a href="#projects">Projects</a><a href="tel:+918910754862" style="display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--green);color:#fff;border-radius:8px;justify-content:center">Call +91 89107 54862</a><button class="button quote-trigger">Get a quote →</button></div>
 
   <main id="top">
     <section class="hero">
@@ -52,6 +52,11 @@
 
     <section class="section popular-services"><div class="section-head compact"><div><p class="eyebrow"><span></span> Everyday favourites</p><h2>Most requested<br><em>services.</em></h2></div><a class="under-link" href="#services">View all services →</a></div><div class="popular-grid" id="popularGrid"></div></section>
 
+    <section class="section rates" id="rates"><div class="section-head"><div><p class="eyebrow"><span></span> See the rate before you book</p><h2>Our <em>rate chart.</em></h2></div><p>“From ₹” means the final price depends on the size of the job. We tell you the final price before work begins.</p></div>
+      <form class="pin-check" id="pinForm" hidden><label for="pinInput">Do we serve your area?</label><div class="pin-row"><input id="pinInput" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" required><button class="button" type="submit">Check</button></div><div id="pinResult" aria-live="polite"></div></form>
+      <div class="rate-list" id="rateList"><p>Loading rates…</p></div>
+    </section>
+
     <section class="repair-band"><div><p class="eyebrow light"><span></span> Quick fixes, made easy</p><h2>Small problem?<br><em>We’ll help you fix it.</em></h2><p>Leaking tap, broken switch, a fan that won’t start — start with a simple enquiry and we’ll take it from there.</p><button class="button cream quote-trigger">Find a solution <span>→</span></button></div><div class="problem-list"><div><b>01</b><span>Leaking tap?</span><i>↗</i></div><div><b>02</b><span>Fan not working?</span><i>↗</i></div><div><b>03</b><span>TV needs mounting?</span><i>↗</i></div><div><b>04</b><span>Laptop acting up?</span><i>↗</i></div></div></section>
 
     <section class="section pricing"><div class="pricing-art"></div><div class="pricing-copy"><p class="eyebrow"><span></span> Clear from the start</p><h2>Know how<br><em>pricing works.</em></h2><p>Every service has a pricing approach that makes sense for the job. You’ll understand the next step before you proceed.</p><div class="price-list"><div><b>Fixed services</b><span>Know the service charge upfront.</span></div><div><b>Inspection services</b><span>Some problems need a professional look first.</span></div><div><b>Project services</b><span>Consultation, quote and milestone-based execution.</span></div></div></div></section>
@@ -78,5 +83,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="rates.js"></script>
 </body>
 </html>

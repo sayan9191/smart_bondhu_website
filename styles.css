@@ -150,3 +150,19 @@ body:has(.modal-backdrop.show) .mobile-quote{display:none}
   transform:translateY(-1px);
   box-shadow:0 6px 16px rgba(199,237,140,.4);
 }
+
+/* Rate chart and PIN code check */
+.pin-check{background:#fff;border:1px solid #e3ebe3;border-radius:16px;padding:20px;margin:0 0 24px}
+.pin-check label{display:block;font-weight:700;margin-bottom:10px}
+.pin-row{display:flex;flex-wrap:wrap;gap:10px}
+.pin-row input{flex:1 1 170px;min-width:0;padding:12px 14px;border:1px solid #cddbcf;border-radius:10px;font:inherit}
+#pinResult{margin-top:12px}
+#pinResult p{margin:6px 0 10px}
+.rate-group{background:#fff;border:1px solid #e3ebe3;border-radius:14px;margin-bottom:10px}
+.rate-group summary{cursor:pointer;padding:16px 20px;font-weight:700}
+.rate-body{padding:0 20px 16px}
+.rate-body h4{margin:18px 0 4px}
+.rate-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #eef3ee}
+.rate-row small{display:block;white-space:pre-line;margin-top:4px;line-height:1.5;color:#4a6a57}
+.rate-row strong{white-space:nowrap}
+.rate-paused{font-size:12px;font-weight:700;background:#fdf1d8;color:#7a5200;border-radius:99px;padding:2px 8px}
